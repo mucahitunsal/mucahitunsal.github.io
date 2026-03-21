@@ -1,640 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mücahit Ünsal — Data Scientist & AI Engineer</title>
+  <title>Mücahit Ünsal — Veri Bilimcisi & AI Mühendisi</title>
+  <meta name="description" content="Mücahit Ünsal — Data Scientist & AI Engineer. Machine Learning, Deep Learning, Computer Vision, GCP." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:      #050d18;
-      --bg2:     #071220;
-      --bg3:     #091828;
-      --accent:  #00c8e8;
-      --accent2: #0ea5e9;
-      --accent3: #0fd49a;
-      --text:    #dde8f0;
-      --muted:   #5a7a96;
-      --card:    rgba(7, 22, 42, 0.65);
-      --border:  rgba(0, 200, 232, 0.13);
-      --glow:    0 0 40px rgba(0, 200, 232, 0.12);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.2rem 4rem;
-      backdrop-filter: blur(24px);
-      background: rgba(5, 13, 24, 0.82);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-size: 1.1rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: .05em;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .82rem;
-      font-weight: 500;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      transition: color .3s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ── WRAPPER ── */
-    .wrapper { position: relative; z-index: 1; }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8rem 2rem 4rem;
-    }
-    .hero-inner { max-width: 820px; }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .4rem 1.2rem;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      background: rgba(0, 200, 232, 0.05);
-      font-size: .76rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-    }
-    .hero-badge .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent3);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .4; transform: scale(1.5); }
-    }
-    .hero-name {
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -.03em;
-      margin-bottom: 1rem;
-    }
-    .hero-name .line1 { display: block; color: var(--text); }
-    .hero-name .line2 {
-      display: block;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-tagline {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      font-weight: 400;
-      min-height: 1.6em;
-    }
-    #typed-text {
-      color: var(--accent);
-      font-family: 'Fira Code', monospace;
-      font-size: 1rem;
-      font-weight: 500;
-    }
-    #typed-cursor {
-      display: inline-block;
-      width: 2px; height: 1.1em;
-      background: var(--accent);
-      margin-left: 2px;
-      vertical-align: middle;
-      animation: blink .7s infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-    .btn {
-      padding: .85rem 2rem;
-      border-radius: 8px;
-      font-size: .88rem;
-      font-weight: 600;
-      text-decoration: none;
-      letter-spacing: .03em;
-      transition: all .3s;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      border: none;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,200,232,.35); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .hero-stats {
-      display: flex;
-      gap: 3rem;
-      justify-content: center;
-      margin-top: 4rem;
-      flex-wrap: wrap;
-    }
-    .stat { text-align: center; }
-    .stat-num {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: block;
-    }
-    .stat-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 2rem; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .section-label {
-      font-size: .73rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: .22em;
-      margin-bottom: .7rem;
-      font-family: 'Fira Code', monospace;
-    }
-    .section-title {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      margin-bottom: 3rem;
-    }
-    .section-title span {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* ── ABOUT ── */
-    #about { background: var(--bg2); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .about-text p { color: #8eaabf; margin-bottom: 1.2rem; font-size: .97rem; line-height: 1.85; }
-    .about-text strong { color: var(--text); }
-    .about-info { display: flex; flex-direction: column; gap: 1rem; }
-    .info-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: .9rem 1.3rem;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      transition: all .3s;
-    }
-    .info-card:hover { border-color: var(--accent); transform: translateX(5px); }
-    .info-icon {
-      width: 38px; height: 38px;
-      border-radius: 8px;
-      background: rgba(0,200,232,.1);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-    .info-content small { display: block; font-size: .7rem; color: var(--muted); margin-bottom: .1rem; text-transform: uppercase; letter-spacing: .08em; }
-    .info-content span { font-size: .88rem; font-weight: 500; }
-    .info-content a { color: var(--accent); text-decoration: none; }
-    .info-content a:hover { text-decoration: underline; }
-
-    /* ── AI EXPERTISE ── */
-    #ai-expertise { background: var(--bg); }
-    .ai-intro {
-      max-width: 700px;
-      color: #8eaabf;
-      font-size: .97rem;
-      line-height: 1.85;
-      margin-bottom: 3rem;
-    }
-    .ai-intro strong { color: var(--text); }
-    .ai-domains {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.4rem;
-      margin-bottom: 3.5rem;
-    }
-    .ai-domain-card {
-      padding: 1.8rem 1.6rem;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      transition: all .3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .ai-domain-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .3s;
-    }
-    .ai-domain-card:hover { border-color: rgba(0,200,232,.35); box-shadow: var(--glow); }
-    .ai-domain-card:hover::after { transform: scaleX(1); }
-    .ai-domain-icon { font-size: 2rem; margin-bottom: .9rem; display: block; }
-    .ai-domain-title { font-size: .95rem; font-weight: 700; margin-bottom: .5rem; }
-    .ai-domain-desc { font-size: .82rem; color: #7a9ab5; line-height: 1.6; }
-    .ai-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .65rem;
-      margin-top: .9rem;
-    }
-    .ai-tool {
-      font-size: .7rem;
-      font-weight: 600;
-      font-family: 'Fira Code', monospace;
-      padding: .2rem .65rem;
-      border-radius: 4px;
-      background: rgba(0,200,232,.08);
-      border: 1px solid rgba(0,200,232,.2);
-      color: var(--accent);
-    }
-
-    /* ── SKILLS ── */
-    #skills { background: var(--bg2); }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.4rem;
-    }
-    .skill-card {
-      padding: 1.4rem;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      transition: all .3s;
-    }
-    .skill-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
-    .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; }
-    .skill-name { font-size: .88rem; font-weight: 600; }
-    .skill-pct { font-size: .78rem; color: var(--accent); font-family: 'Fira Code', monospace; }
-    .skill-bar { height: 3px; background: rgba(255,255,255,.05); border-radius: 100px; overflow: hidden; }
-    .skill-fill {
-      height: 100%;
-      border-radius: 100px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      width: 0;
-      transition: width 1.3s cubic-bezier(.4,0,.2,1);
-    }
-
-    /* ── EXPERIENCE ── */
-    #experience { background: var(--bg); }
-    .timeline { position: relative; padding-left: 2.5rem; }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 1px;
-      background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
-    }
-    .timeline-item {
-      position: relative;
-      padding: 0 0 3rem 1.5rem;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all .6s ease;
-    }
-    .timeline-item.visible { opacity: 1; transform: translateY(0); }
-    .timeline-dot {
-      position: absolute;
-      left: -2.5rem; top: .35rem;
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 10px var(--accent);
-    }
-    .timeline-dot.current { background: var(--accent3); box-shadow: 0 0 12px var(--accent3); }
-    .exp-card {
-      padding: 2rem;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      transition: all .3s;
-    }
-    .exp-card:hover { border-color: rgba(0,200,232,.35); box-shadow: var(--glow); }
-    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-    .exp-company { font-size: 1.05rem; font-weight: 700; }
-    .exp-role { font-size: .85rem; color: var(--accent); font-weight: 500; margin-top: .15rem; }
-    .exp-date {
-      font-size: .76rem;
-      color: var(--muted);
-      font-family: 'Fira Code', monospace;
-      background: rgba(0,200,232,.07);
-      padding: .3rem .85rem;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .exp-summary { font-size: .9rem; color: #8eaabf; line-height: 1.75; margin-bottom: 1rem; }
-    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.2rem; }
-    .exp-bullets li {
-      font-size: .875rem;
-      color: #8eaabf;
-      line-height: 1.65;
-      padding-left: 1.2rem;
-      position: relative;
-    }
-    .exp-bullets li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: .75rem;
-      top: .15rem;
-    }
-    .exp-bullets li strong { color: var(--text); font-weight: 600; }
-    .exp-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .tag {
-      padding: .22rem .75rem;
-      border-radius: 100px;
-      font-size: .7rem;
-      font-weight: 600;
-      background: rgba(14,165,233,.1);
-      border: 1px solid rgba(14,165,233,.25);
-      color: #7dd3fc;
-    }
-
-    /* ── EDUCATION ── */
-    #education { background: var(--bg2); }
-    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
-    .edu-card {
-      padding: 2rem;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      transition: all .3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .edu-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0,200,232,.05), transparent);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .edu-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
-    .edu-card:hover::before { opacity: 1; }
-    .edu-icon { font-size: 2rem; margin-bottom: 1rem; }
-    .edu-degree { font-size: .98rem; font-weight: 700; margin-bottom: .3rem; }
-    .edu-school { font-size: .86rem; color: var(--accent); margin-bottom: .3rem; }
-    .edu-year { font-size: .76rem; color: var(--muted); font-family: 'Fira Code', monospace; }
-
-    /* ── CERTS ── */
-    #certificates { background: var(--bg); }
-    .cert-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .cert-item {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      padding: .72rem 1.15rem;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: .83rem;
-      font-weight: 500;
-      transition: all .3s;
-      cursor: default;
-    }
-    .cert-item:hover { border-color: var(--accent3); color: var(--accent3); transform: translateY(-2px); }
-    .cert-item::before { content: '◆'; color: var(--accent3); font-size: .55rem; }
-
-    /* ── LANGUAGES ── */
-    .lang-grid { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-    .lang-card {
-      padding: 1.4rem 1.8rem;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      text-align: center;
-      min-width: 155px;
-      transition: all .3s;
-    }
-    .lang-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
-    .lang-flag { font-size: 1.8rem; margin-bottom: .5rem; }
-    .lang-name { font-weight: 600; margin-bottom: .2rem; font-size: .92rem; }
-    .lang-level { font-size: .75rem; color: var(--muted); }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--bg2); text-align: center; }
-    .contact-inner { max-width: 700px; margin: 0 auto; }
-    .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; font-size: 1rem; }
-    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      padding: .9rem 1.8rem;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text);
-      font-size: .86rem;
-      font-weight: 500;
-      transition: all .3s;
-    }
-    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: var(--glow); }
-    .contact-link svg { width: 17px; height: 17px; fill: currentColor; }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 2rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      font-size: .78rem;
-      color: var(--muted);
-    }
-    footer span { color: var(--accent); }
-
-    /* ── SCROLL REVEAL ── */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .hero-stats { gap: 1.8rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">MÜ.</div>
+  <span class="nav-logo">MÜ</span>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#ai-expertise">AI</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#hakkimda" data-i18n="navAbout">Hakkımda</a></li>
+    <li><a href="#ai-expertise" data-i18n="navExpertise">Uzmanlık</a></li>
+    <li><a href="#beceriler" data-i18n="navSkills">Beceriler</a></li>
+    <li><a href="#deneyim" data-i18n="navExp">Deneyim</a></li>
+    <li><a href="#egitim" data-i18n="navEdu">Eğitim</a></li>
+    <li><a href="#projeler" data-i18n="navProjects">Projeler</a></li>
+    <li><a href="#iletisim" data-i18n="navContact">İletişim</a></li>
   </ul>
+  <button class="lang-toggle" id="lang-toggle">EN</button>
 </nav>
 
 <div class="wrapper">
 
-  <!-- HERO -->
+  <!-- ══════════════════════════════════════════
+       1. HERO
+  ══════════════════════════════════════════ -->
   <section id="hero">
-
-
+    <canvas id="hero-canvas"></canvas>
     <div class="hero-inner">
-      <div class="hero-badge">
-        <span class="dot"></span>
-        Available for collaboration
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span data-i18n="heroBadge">Müsait</span>
+        </div>
+        <h1 class="hero-name">
+          <span class="line1">Mücahit</span>
+          <span class="line2">Ünsal</span>
+        </h1>
+        <p class="hero-tagline">
+          <span id="typed-text"></span><span id="typed-cursor"></span>
+        </p>
+        <div class="hero-cta">
+          <a href="#deneyim" class="btn btn-primary" data-i18n="heroBtn1">Deneyimi Gör</a>
+          <a href="#iletisim" class="btn btn-secondary" data-i18n="heroBtn2">İletişim</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num" data-target="5">0</span>
+            <span class="stat-label" data-i18n="heroStat1">Yıl AI & Data</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="6">0</span>
+            <span class="stat-label" data-i18n="heroStat2">Deneyim</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="8">0</span>
+            <span class="stat-label" data-i18n="heroStat3">Sertifika</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="3">0</span>
+            <span class="stat-label" data-i18n="heroStat4">Dil</span>
+          </div>
+        </div>
       </div>
-      <h1 class="hero-name">
-        <span class="line1">Mücahit</span>
-        <span class="line2">Ünsal</span>
-      </h1>
-      <p class="hero-tagline">
-        <span id="typed-text"></span><span id="typed-cursor"></span>
-      </p>
-      <div class="hero-cta">
-        <a href="#experience" class="btn btn-primary">View Experience</a>
-        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num" data-target="5">0</span>
-          <span class="stat-label">Years in AI &amp; Data</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-target="6">0</span>
-          <span class="stat-label">Roles &amp; Projects</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-target="8">0</span>
-          <span class="stat-label">Certifications</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-target="3">0</span>
-          <span class="stat-label">Languages</span>
-        </div>
+      <div class="hero-monogram" aria-hidden="true">
+        <span>MÜ</span>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
+  <!-- ══════════════════════════════════════════
+       2. HAKKIMDA
+  ══════════════════════════════════════════ -->
+  <section id="hakkimda">
     <div class="container">
       <div class="reveal">
-        <p class="section-label">// about me</p>
-        <h2 class="section-title">Turning Data Into <span>Impact</span></h2>
+        <p class="section-label label-teal">// hakkımda</p>
+        <h2 class="section-title">Veriden <span>Değer</span> Üretmek</h2>
       </div>
       <div class="about-grid reveal">
         <div class="about-text">
-          <p>I'm an <strong>AI & Data Scientist</strong> with a strong mathematical foundation (BSc Mathematics, Galatasaray University) and deep technical expertise (MSc Computer Science, İstanbul Technical University). I design and ship production-grade AI systems that directly move business metrics — not just models that look good in notebooks.</p>
-          <p>Currently at <strong>Yapı Kredi Bank</strong>, I build machine learning solutions at scale for one of Turkey's largest private banks. Prior to that, at <strong>Beymen Group</strong> I led the "Valuable Customer Management" initiative — the company's most critical AI project, focused on the customer segment responsible for a major share of annual revenue.</p>
-          <p>My work lives at the intersection of <strong>deep learning, recommendation systems, computer vision, and big data engineering</strong>. I believe that rigorous mathematical thinking is what separates robust AI from fragile prototypes — and that's the lens I bring to every problem.</p>
+          <p>Güçlü bir matematiksel temelden gelen <strong>Yapay Zeka & Veri Bilimcisiyim</strong> — Galatasaray Üniversitesi Matematik lisansım ve İstanbul Teknik Üniversitesi Bilgisayar Bilimleri yüksek lisansımla teorik derinliği endüstriyel ölçekte uyguluyorum.</p>
+          <p>Şu an <strong>Yapı Kredi Bank</strong>'ta Türkiye'nin en büyük özel bankalarından birinde production AI/ML sistemleri inşa ediyorum. Daha önce <strong>Beymen Group</strong>'ta şirketin en kritik AI inisiyatifine liderlik ettim — yıllık gelirin büyük bir bölümünden sorumlu müşteri segmenti için "Değerli Müşteri Yönetimi" projesi.</p>
+          <p>Çalışmam <strong>derin öğrenme, öneri sistemleri, bilgisayarla görme ve büyük veri mühendisliği</strong>nin kesişiminde yer alıyor. Sağlam matematiksel düşüncenin kırılgan prototipleri sağlam AI sistemlerinden ayıran şey olduğuna inanıyorum.</p>
         </div>
-        <div class="about-info">
+        <div class="info-cards">
           <div class="info-card">
-            <div class="info-icon">📧</div>
+            <div class="info-icon">✉️</div>
             <div class="info-content">
-              <small>Email</small>
+              <small>E-posta</small>
               <span><a href="mailto:mucahitunsal1@gmail.com">mucahitunsal1@gmail.com</a></span>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-icon">📱</div>
-            <div class="info-content">
-              <small>Phone</small>
-              <span>+90 541 427 89 34</span>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-icon">📍</div>
-            <div class="info-content">
-              <small>Location</small>
-              <span>Güneşli, Istanbul, Turkey</span>
             </div>
           </div>
           <div class="info-card">
             <div class="info-icon">💼</div>
             <div class="info-content">
               <small>LinkedIn</small>
-              <span><a href="https://linkedin.com/in/mücahit-ünsal-b30063151" target="_blank">linkedin.com/in/mücahit-ünsal</a></span>
+              <span><a href="https://linkedin.com/in/m%C3%BCcahit-%C3%BCnsal-b30063151" target="_blank" rel="noopener">linkedin.com/in/mücahit-ünsal</a></span>
             </div>
           </div>
           <div class="info-card">
             <div class="info-icon">🐙</div>
             <div class="info-content">
               <small>GitHub</small>
-              <span><a href="https://github.com/mucahitunsal" target="_blank">github.com/mucahitunsal</a></span>
+              <span><a href="https://github.com/mucahitunsal" target="_blank" rel="noopener">github.com/mucahitunsal</a></span>
             </div>
           </div>
           <div class="info-card">
             <div class="info-icon">🎓</div>
             <div class="info-content">
-              <small>Status</small>
-              <span>MSc Computer Science — İTÜ (ongoing)</span>
+              <small>Durum</small>
+              <span>MSc Bilgisayar Bilimleri — İTÜ (devam ediyor)</span>
             </div>
           </div>
         </div>
@@ -642,22 +125,24 @@
     </div>
   </section>
 
-  <!-- AI EXPERTISE -->
+  <!-- ══════════════════════════════════════════
+       3. AI UZMANLIĞI (İngilizce)
+  ══════════════════════════════════════════ -->
   <section id="ai-expertise">
     <div class="container">
       <div class="reveal">
-        <p class="section-label">// artificial intelligence</p>
+        <p class="section-label label-coral">// artificial intelligence</p>
         <h2 class="section-title">AI <span>Expertise</span></h2>
       </div>
       <p class="ai-intro reveal">
-        Across five years of applied AI work, I've built and deployed systems that span the full breadth of modern machine learning — from <strong>neural networks and computer vision</strong> to <strong>large-scale recommendation engines</strong> and <strong>graph-based learning</strong>. Below are the core AI domains where I operate at a production level.
+        Across five years of applied AI work, I've built and deployed systems spanning the full breadth of modern machine learning — from <strong>neural networks and computer vision</strong> to <strong>large-scale recommendation engines</strong> and <strong>cloud-native data infrastructure</strong>.
       </p>
       <div class="ai-domains reveal">
 
         <div class="ai-domain-card">
           <span class="ai-domain-icon">🤖</span>
           <div class="ai-domain-title">Machine Learning & Predictive Modeling</div>
-          <div class="ai-domain-desc">End-to-end ML pipelines for classification, regression, and forecasting. Deployed models to production serving real-time business decisions.</div>
+          <div class="ai-domain-desc">End-to-end ML pipelines for classification, regression, and forecasting. Deployed models to production serving real-time business decisions at scale.</div>
           <div class="ai-tools">
             <span class="ai-tool">scikit-learn</span>
             <span class="ai-tool">XGBoost</span>
@@ -669,7 +154,7 @@
         <div class="ai-domain-card">
           <span class="ai-domain-icon">🧠</span>
           <div class="ai-domain-title">Deep Learning & Neural Networks</div>
-          <div class="ai-domain-desc">Designed and trained deep neural architectures for complex pattern recognition tasks. Certified in Neural Networks & Deep Learning (deeplearning.ai).</div>
+          <div class="ai-domain-desc">Designed and trained deep neural architectures for complex pattern recognition. Certified in Neural Networks & Deep Learning (deeplearning.ai).</div>
           <div class="ai-tools">
             <span class="ai-tool">TensorFlow</span>
             <span class="ai-tool">Keras</span>
@@ -691,21 +176,9 @@
         </div>
 
         <div class="ai-domain-card">
-          <span class="ai-domain-icon">🔗</span>
-          <div class="ai-domain-title">Graph Neural Networks</div>
-          <div class="ai-domain-desc">Graduate-level research on GNN architectures (Les Réseaux de Neurones en Graphes). Deep understanding of message-passing, spectral and spatial convolution on graphs.</div>
-          <div class="ai-tools">
-            <span class="ai-tool">GCN</span>
-            <span class="ai-tool">GAT</span>
-            <span class="ai-tool">GraphSAGE</span>
-            <span class="ai-tool">PyG</span>
-          </div>
-        </div>
-
-        <div class="ai-domain-card">
           <span class="ai-domain-icon">🎯</span>
           <div class="ai-domain-title">Recommendation Systems</div>
-          <div class="ai-domain-desc">Architected AI-powered ranking and combination models for luxury e-commerce at Beymen, directly improving conversion rates and average order value.</div>
+          <div class="ai-domain-desc">Architected AI-powered ranking and combination models for luxury e-commerce at Beymen — directly improving conversion rates and average order value.</div>
           <div class="ai-tools">
             <span class="ai-tool">Collaborative Filtering</span>
             <span class="ai-tool">Embedding Models</span>
@@ -740,7 +213,7 @@
         <div class="ai-domain-card">
           <span class="ai-domain-icon">📐</span>
           <div class="ai-domain-title">Mathematical Foundations of AI</div>
-          <div class="ai-domain-desc">BSc Mathematics from Galatasaray University gives me a rare edge — first-principles understanding of optimization, linear algebra, probability theory, and topology as they apply to AI.</div>
+          <div class="ai-domain-desc">BSc Mathematics from Galatasaray University — first-principles understanding of optimization, linear algebra, probability theory, and topology as they apply to AI.</div>
           <div class="ai-tools">
             <span class="ai-tool">Optimization</span>
             <span class="ai-tool">Linear Algebra</span>
@@ -753,64 +226,97 @@
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
+  <!-- ══════════════════════════════════════════
+       4. BECERİLER
+  ══════════════════════════════════════════ -->
+  <section id="beceriler">
     <div class="container">
       <div class="reveal">
-        <p class="section-label">// proficiency</p>
-        <h2 class="section-title">Technical <span>Skills</span></h2>
+        <p class="section-label label-green">// teknik yetkinlikler</p>
+        <h2 class="section-title">Teknik <span>Beceriler</span></h2>
       </div>
-      <div class="skills-grid reveal">
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">95%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+      <div class="skills-categories reveal">
+
+        <div class="skill-category">
+          <div class="skill-category-title">Languages</div>
+          <div class="skill-badges">
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">SQL</span>
+            <span class="skill-badge">Bash</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Machine Learning &amp; Predictive Modeling</span><span class="skill-pct">92%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+
+        <div class="skill-category">
+          <div class="skill-category-title">ML / Deep Learning</div>
+          <div class="skill-badges">
+            <span class="skill-badge">scikit-learn</span>
+            <span class="skill-badge">XGBoost</span>
+            <span class="skill-badge">LightGBM</span>
+            <span class="skill-badge">TensorFlow</span>
+            <span class="skill-badge">Keras</span>
+            <span class="skill-badge">PyTorch</span>
+            <span class="skill-badge">MLflow</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Deep Learning &amp; Neural Networks</span><span class="skill-pct">88%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+
+        <div class="skill-category">
+          <div class="skill-category-title">Computer Vision</div>
+          <div class="skill-badges">
+            <span class="skill-badge">OpenCV</span>
+            <span class="skill-badge">YOLOv8</span>
+            <span class="skill-badge">Tesseract</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">SQL &amp; Data Engineering</span><span class="skill-pct">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+
+        <div class="skill-category">
+          <div class="skill-category-title">Cloud & Big Data</div>
+          <div class="skill-badges">
+            <span class="skill-badge">GCP</span>
+            <span class="skill-badge">BigQuery</span>
+            <span class="skill-badge">Vertex AI</span>
+            <span class="skill-badge">Dataflow</span>
+            <span class="skill-badge">GCS</span>
+            <span class="skill-badge">Apache Spark</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Computer Vision &amp; Object Detection</span><span class="skill-pct">86%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="86"></div></div>
+
+        <div class="skill-category">
+          <div class="skill-category-title">Data & Analytics</div>
+          <div class="skill-badges">
+            <span class="skill-badge">Pandas</span>
+            <span class="skill-badge">NumPy</span>
+            <span class="skill-badge">Matplotlib</span>
+            <span class="skill-badge">Seaborn</span>
+            <span class="skill-badge">Plotly</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Google Cloud Platform (GCP)</span><span class="skill-pct">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+
+        <div class="skill-category">
+          <div class="skill-category-title">MLOps & Tools</div>
+          <div class="skill-badges">
+            <span class="skill-badge">Docker</span>
+            <span class="skill-badge">Git</span>
+            <span class="skill-badge">Airflow</span>
+            <span class="skill-badge">Jupyter</span>
+            <span class="skill-badge">FastAPI</span>
+          </div>
         </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Data Analysis &amp; Statistical Modeling</span><span class="skill-pct">93%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="93"></div></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Recommendation Systems</span><span class="skill-pct">87%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="87"></div></div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-header"><span class="skill-name">Mathematical Modeling &amp; Graph Theory</span><span class="skill-pct">91%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="91"></div></div>
-        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
+  <!-- ══════════════════════════════════════════
+       5. DENEYİM
+  ══════════════════════════════════════════ -->
+  <section id="deneyim">
     <div class="container">
       <div class="reveal">
-        <p class="section-label">// career</p>
-        <h2 class="section-title">Work <span>Experience</span></h2>
+        <p class="section-label label-teal">// kariyer</p>
+        <h2 class="section-title">İş <span>Deneyimi</span></h2>
       </div>
       <div class="timeline">
 
-        <!-- Yapı Kredi -->
         <div class="timeline-item">
           <div class="timeline-dot current"></div>
           <div class="exp-card">
@@ -819,11 +325,11 @@
                 <div class="exp-company">Yapı Kredi Bank</div>
                 <div class="exp-role">Data Scientist</div>
               </div>
-              <span class="exp-date">Oct 2025 — Present</span>
+              <span class="exp-date">Eki 2025 — Devam ediyor</span>
             </div>
-            <p class="exp-summary">Building and deploying production AI/ML systems at one of Turkey's largest private banks (~20M customers), applying data science across credit, risk, and customer analytics domains.</p>
+            <p class="exp-summary">Türkiye'nin en büyük özel bankalarından birinde (~20M müşteri) production AI/ML sistemleri geliştiriyor ve konuşlandırıyorum. Kredi, risk ve müşteri analitiği alanlarında veri bilimi uygulamaları yürütüyorum.</p>
             <div class="exp-tags">
-              <span class="tag">Banking AI</span>
+              <span class="tag">Bankacılık AI</span>
               <span class="tag">Machine Learning</span>
               <span class="tag">Python</span>
               <span class="tag">Big Data</span>
@@ -832,7 +338,6 @@
           </div>
         </div>
 
-        <!-- Beymen Group -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="exp-card">
@@ -841,14 +346,13 @@
                 <div class="exp-company">Beymen Group</div>
                 <div class="exp-role">Data Scientist</div>
               </div>
-              <span class="exp-date">Dec 2023 — Oct 2025</span>
+              <span class="exp-date">Ara 2023 — Eki 2025</span>
             </div>
-            <p class="exp-summary">As a senior member of the data science team at Turkey's premier luxury retail group, I led the company's most critical AI initiative and architected the AI backbone for personalization and customer intelligence.</p>
+            <p class="exp-summary">Türkiye'nin önde gelen lüks perakende grubunda veri bilimi ekibinin kıdemli üyesi olarak şirketin en kritik AI inisiyatifine liderlik ettim. Kişiselleştirme ve müşteri zekası için AI altyapısını tasarladım.</p>
             <div class="exp-tags">
-              <span class="tag">Recommendation Systems</span>
-              <span class="tag">Customer Segmentation</span>
+              <span class="tag">Öneri Sistemleri</span>
+              <span class="tag">Müşteri Segmentasyonu</span>
               <span class="tag">GCP / Vertex AI</span>
-              <span class="tag">Luxury Retail</span>
               <span class="tag">LTV Modeling</span>
               <span class="tag">A/B Testing</span>
               <span class="tag">MLOps</span>
@@ -856,7 +360,6 @@
           </div>
         </div>
 
-        <!-- AqvaTech -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="exp-card">
@@ -865,21 +368,19 @@
                 <div class="exp-company">AqvaTech</div>
                 <div class="exp-role">Data Scientist</div>
               </div>
-              <span class="exp-date">Jun 2023 — Oct 2023</span>
+              <span class="exp-date">Haz 2023 — Eki 2023</span>
             </div>
-            <p class="exp-summary">Focused on applied computer vision for industrial automation — building real-time AI pipelines that bridge physical-world camera input with backend database systems.</p>
+            <p class="exp-summary">Endüstriyel otomasyon için uygulamalı bilgisayarla görme üzerine çalıştım — gerçek zamanlı AI pipeline'ları oluşturarak fiziksel dünya kamera girdisini arka uç veritabanı sistemleriyle köprüledim.</p>
             <div class="exp-tags">
               <span class="tag">YOLO</span>
-              <span class="tag">Object Detection</span>
+              <span class="tag">Nesne Tespiti</span>
               <span class="tag">OCR / Tesseract</span>
               <span class="tag">Computer Vision</span>
               <span class="tag">OpenCV</span>
-              <span class="tag">Edge AI</span>
             </div>
           </div>
         </div>
 
-        <!-- Freelance -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="exp-card">
@@ -888,20 +389,19 @@
                 <div class="exp-company">Freelance</div>
                 <div class="exp-role">Data Scientist</div>
               </div>
-              <span class="exp-date">Jan 2023 — Jun 2023</span>
+              <span class="exp-date">Oca 2023 — Haz 2023</span>
             </div>
-            <p class="exp-summary">Delivered end-to-end customer analytics projects for multiple clients, combining ML modeling with clear data storytelling to drive marketing strategy decisions.</p>
+            <p class="exp-summary">Birden fazla müşteri için uçtan uca müşteri analitiği projeleri gerçekleştirdim; ML modelleme ile net veri anlatıcılığını birleştirerek pazarlama stratejisi kararlarını yönlendirdim.</p>
             <div class="exp-tags">
               <span class="tag">K-Means</span>
               <span class="tag">DBSCAN</span>
-              <span class="tag">RFM Analysis</span>
-              <span class="tag">Clustering</span>
-              <span class="tag">Data Visualization</span>
+              <span class="tag">RFM Analizi</span>
+              <span class="tag">Kümeleme</span>
+              <span class="tag">Veri Görselleştirme</span>
             </div>
           </div>
         </div>
 
-        <!-- United Group -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="exp-card">
@@ -910,9 +410,9 @@
                 <div class="exp-company">United Group</div>
                 <div class="exp-role">IT Assistant</div>
               </div>
-              <span class="exp-date">Dec 2020 — Jun 2021</span>
+              <span class="exp-date">Ara 2020 — Haz 2021</span>
             </div>
-            <p class="exp-summary">Managed on-premise IT infrastructure for a corporate environment — a foundational experience that built a strong mental model of how data and software actually run at a systems level.</p>
+            <p class="exp-summary">Kurumsal bir ortam için on-premise IT altyapısını yönettim — verinin ve yazılımın sistem düzeyinde gerçekte nasıl çalıştığına dair güçlü bir zihinsel model oluşturan temel bir deneyim.</p>
             <div class="exp-tags">
               <span class="tag">Active Directory</span>
               <span class="tag">Network Admin</span>
@@ -922,23 +422,22 @@
           </div>
         </div>
 
-        <!-- Galatasaray University -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="exp-card">
             <div class="exp-header">
               <div>
-                <div class="exp-company">Galatasaray University</div>
-                <div class="exp-role">Teaching Assistant — Symbolic Logic</div>
+                <div class="exp-company">Galatasaray Üniversitesi</div>
+                <div class="exp-role">Araştırma Görevlisi — Sembolik Mantık</div>
               </div>
-              <span class="exp-date">Sep 2018 — Jul 2019</span>
+              <span class="exp-date">Eyl 2018 — Tem 2019</span>
             </div>
-            <p class="exp-summary">Appointed by Asst. Prof. Necati Ilgıcıoğlu to run weekly supplementary Symbolic Logic sessions for undergraduate mathematics students — sharpening both my formal reasoning skills and my ability to explain abstract concepts clearly.</p>
+            <p class="exp-summary">Dr. Necati Ilgıcıoğlu tarafından lisans matematik öğrencileri için haftalık Sembolik Mantık destek derslerini yürütmek üzere görevlendirildim. Bu deneyim hem formel akıl yürütme becerilerimi hem de soyut kavramları net biçimde aktarma yeteneğimi keskinleştirdi.</p>
             <div class="exp-tags">
-              <span class="tag">Symbolic Logic</span>
-              <span class="tag">Formal Reasoning</span>
-              <span class="tag">Mathematics</span>
-              <span class="tag">Teaching</span>
+              <span class="tag">Sembolik Mantık</span>
+              <span class="tag">Formel Akıl Yürütme</span>
+              <span class="tag">Matematik</span>
+              <span class="tag">Öğretim</span>
             </div>
           </div>
         </div>
@@ -947,105 +446,165 @@
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
+  <!-- ══════════════════════════════════════════
+       6. EĞİTİM
+  ══════════════════════════════════════════ -->
+  <section id="egitim">
     <div class="container">
       <div class="reveal">
-        <p class="section-label">// academia</p>
-        <h2 class="section-title">Education &amp; <span>Background</span></h2>
+        <p class="section-label label-coral">// akademi</p>
+        <h2 class="section-title">Eğitim & <span>Araştırma</span></h2>
       </div>
       <div class="edu-grid reveal">
-        <div class="edu-card">
-          <div class="edu-icon">🏛️</div>
-          <div class="edu-degree">Master of Science — Computer Science</div>
-          <div class="edu-school">İstanbul Technical University (İTÜ)</div>
-          <div class="edu-year">2023 — Present · İstanbul</div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-icon">📐</div>
-          <div class="edu-degree">Bachelor's Degree — Mathematics</div>
-          <div class="edu-school">Galatasaray University</div>
-          <div class="edu-year">2016 — 2022 · İstanbul</div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-icon">🎒</div>
-          <div class="edu-degree">High School Diploma</div>
-          <div class="edu-school">Dede Korkut Anatolian High School</div>
-          <div class="edu-year">2015 · İstanbul</div>
-        </div>
-      </div>
 
-      <!-- Publications -->
-      <div style="margin-top:3.5rem;" class="reveal">
-        <p class="section-label">// research</p>
-        <h2 class="section-title" style="margin-bottom:1.5rem;">Publications &amp; <span>Research</span></h2>
-        <div class="exp-card" style="max-width:640px;">
-          <div class="exp-company" style="margin-bottom:.4rem;">📄 Graduation Research Project</div>
-          <div class="exp-role" style="margin-bottom:.7rem;">Graph Neural Networks — Les Réseaux de Neurones en Graphes</div>
-          <p class="exp-summary" style="margin:0;">In-depth research into Graph Neural Network architectures: message-passing frameworks, spectral graph convolution, attention-based GNNs (GAT), and inductive representation learning (GraphSAGE). Analyzed applications in molecular property prediction, social network analysis, and knowledge graph completion.</p>
+        <div class="edu-card">
+          <span class="edu-icon">🏛️</span>
+          <div class="edu-degree">Bilgisayar Bilimleri — Yüksek Lisans</div>
+          <div class="edu-school">İstanbul Teknik Üniversitesi (İTÜ)</div>
+          <p class="edu-note">Devam ediyor. Yapay zeka, makine öğrenmesi algoritmaları ve büyük ölçekli veri sistemleri üzerine ileri düzey araştırma.</p>
         </div>
+
+        <div class="edu-card">
+          <span class="edu-icon">📐</span>
+          <div class="edu-degree">Matematik — Lisans</div>
+          <div class="edu-school">Galatasaray Üniversitesi</div>
+          <p class="edu-note">Optimizasyon, lineer cebir, olasılık teorisi ve topoloji konularında sağlam bir temel. <strong>Mezuniyet araştırma projesi:</strong> Graf Sinir Ağları (Graph Neural Networks) — mesaj geçirme çerçeveleri, spektral graf evrişimi, dikkat tabanlı GNN'ler (GAT) ve tümevarımsal temsil öğrenmesi (GraphSAGE) üzerine kapsamlı analiz.</p>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- CERTIFICATES -->
-  <section id="certificates">
+  <!-- ══════════════════════════════════════════
+       7. PROJELER
+  ══════════════════════════════════════════ -->
+  <section id="projeler">
     <div class="container">
       <div class="reveal">
-        <p class="section-label">// credentials</p>
-        <h2 class="section-title">Certificates &amp; <span>Training</span></h2>
+        <p class="section-label label-green">// çalışmalar</p>
+        <h2 class="section-title">Seçili <span>Projeler</span></h2>
       </div>
-      <div class="cert-grid reveal">
-        <div class="cert-item">Neural Networks and Deep Learning</div>
-        <div class="cert-item">Machine Learning</div>
-        <div class="cert-item">Python</div>
-        <div class="cert-item">Python for Machine Learning</div>
-        <div class="cert-item">Hands-on Data Visualization with Python</div>
-        <div class="cert-item">Artificial Intelligence Winter School</div>
-      </div>
+      <div class="projects-grid reveal">
 
-      <!-- Languages -->
-      <div style="margin-top:4rem;" class="reveal">
-        <p class="section-label">// languages</p>
-        <h2 class="section-title" style="margin-bottom:1.5rem;">Spoken <span>Languages</span></h2>
-        <div class="lang-grid">
-          <div class="lang-card">
-            <div class="lang-flag">🇹🇷</div>
-            <div class="lang-name">Turkish</div>
-            <div class="lang-level">Native</div>
-          </div>
-          <div class="lang-card">
-            <div class="lang-flag">🇬🇧</div>
-            <div class="lang-name">English</div>
-            <div class="lang-level">Professional</div>
-          </div>
-          <div class="lang-card">
-            <div class="lang-flag">🇫🇷</div>
-            <div class="lang-name">French</div>
-            <div class="lang-level">Intermediate</div>
+        <div class="project-card">
+          <div class="project-icon">🎯</div>
+          <div class="project-title">Müşteri LTV Tahmin Modeli</div>
+          <p class="project-desc">Perakende müşterilerinin yaşam boyu değerini tahmin eden gradient boosting tabanlı ML modeli. RFM analizi ve davranışsal özellikler kullanılarak segment bazlı segmentasyon yapıldı.</p>
+          <div class="project-tags">
+            <span class="tag">XGBoost</span>
+            <span class="tag">Python</span>
+            <span class="tag">RFM</span>
+            <span class="tag">Segmentasyon</span>
           </div>
         </div>
+
+        <div class="project-card">
+          <div class="project-icon">👁️</div>
+          <div class="project-title">Gerçek Zamanlı Nesne Tespiti Pipeline'ı</div>
+          <p class="project-desc">Endüstriyel ortamda kamera girdisinden nesne tespiti ve plaka OCR yapan uçtan uca bilgisayarla görme sistemi. YOLOv8 tabanlı özel detection head ile geliştirildi.</p>
+          <div class="project-tags">
+            <span class="tag">YOLOv8</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">Tesseract</span>
+            <span class="tag">OCR</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🔗</div>
+          <div class="project-title">Graf Sinir Ağları Araştırması</div>
+          <p class="project-desc">GNN mimarileri üzerine derinlemesine akademik araştırma: GCN, GAT ve GraphSAGE modellerinin moleküler özellik tahmini ve sosyal ağ analizi uygulamalarında incelenmesi.</p>
+          <div class="project-tags">
+            <span class="tag">GCN</span>
+            <span class="tag">GAT</span>
+            <span class="tag">GraphSAGE</span>
+            <span class="tag">PyG</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">☁️</div>
+          <div class="project-title">GCP Tabanlı ML İnfrastrüktürü</div>
+          <p class="project-desc">Google Cloud Platform üzerinde ölçeklenebilir ML altyapısı — veri pipeline'larından model servisine kadar. BigQuery ML ve Vertex AI kullanılarak dağıtık eğitim ve real-time inference.</p>
+          <div class="project-tags">
+            <span class="tag">Vertex AI</span>
+            <span class="tag">BigQuery</span>
+            <span class="tag">Dataflow</span>
+            <span class="tag">MLOps</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
+  <!-- ══════════════════════════════════════════
+       8. SON YAZALARIM
+  ══════════════════════════════════════════ -->
+  <section id="yazilarim">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label label-teal">// düşünceler</p>
+        <h2 class="section-title">Son <span>Yazılarım</span></h2>
+      </div>
+      <div class="blog-grid reveal">
+
+        <div class="blog-card">
+          <div class="blog-meta">
+            <span>Mart 2026</span>
+            <span>· 8 dk okuma</span>
+          </div>
+          <div class="blog-title">Öneri Sistemlerinde Embedding Modelleri: Üretimde Öğrendiklerim</div>
+          <p class="blog-excerpt">Milyonlarca kullanıcı ve ürünle çalışırken gerçek zamanlı öneri sistemlerinin nasıl ölçekleneceği — pratik dersler ve mimari kararlar.</p>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-meta">
+            <span>Şubat 2026</span>
+            <span>· 6 dk okuma</span>
+          </div>
+          <div class="blog-title">LTV Modellemesinde Sık Yapılan 5 Hata</div>
+          <p class="blog-excerpt">Müşteri yaşam boyu değeri tahmininde yaygın tuzaklar ve bunlardan nasıl kaçınılacağı — gerçek vaka örnekleriyle.</p>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-meta">
+            <span>Ocak 2026</span>
+            <span>· 10 dk okuma</span>
+          </div>
+          <div class="blog-title">Matematikten AI'ya: Neden Temel Önemlidir</div>
+          <p class="blog-excerpt">Matematiksel sezgi, makine öğrenmesi mühendisliğini nasıl şekillendirir? Optimizasyondan olasılık teorisine, teorinin pratiği nasıl güçlendirdiğine dair perspektifler.</p>
+        </div>
+
+      </div>
+      <div class="blog-cta reveal">
+        <a href="#" class="btn-outline">
+          Tüm Yazıları Gör
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       9. İLETİŞİM
+  ══════════════════════════════════════════ -->
+  <section id="iletisim">
     <div class="container">
       <div class="contact-inner reveal">
-        <p class="section-label">// let's connect</p>
-        <h2 class="section-title">Get In <span>Touch</span></h2>
-        <p>Whether you want to discuss an AI challenge, explore a collaboration, or talk data science — my inbox is always open.</p>
+        <p class="section-label label-coral">// bağlanalım</p>
+        <h2 class="section-title">İletişime <span>Geç</span></h2>
+        <p class="contact-lead">Bir AI zorluğunu tartışmak, bir iş birliği keşfetmek ya da veri bilimi üzerine konuşmak istersen — gelen kutum her zaman açık.</p>
         <div class="contact-links">
           <a href="mailto:mucahitunsal1@gmail.com" class="contact-link">
             <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
             mucahitunsal1@gmail.com
           </a>
-          <a href="https://linkedin.com/in/mücahit-ünsal-b30063151" target="_blank" class="contact-link">
+          <a href="https://linkedin.com/in/m%C3%BCcahit-%C3%BCnsal-b30063151" target="_blank" rel="noopener" class="contact-link">
             <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z M4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
             LinkedIn
           </a>
-          <a href="https://github.com/mucahitunsal" target="_blank" class="contact-link">
+          <a href="https://github.com/mucahitunsal" target="_blank" rel="noopener" class="contact-link">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
             GitHub
           </a>
@@ -1055,93 +614,11 @@
   </section>
 
   <footer>
-    <p>Designed &amp; built for <span>Mücahit Ünsal</span> · 2026 · AI &amp; Data Scientist</p>
+    <p>Tasarım & geliştirme — <span>Mücahit Ünsal</span> · 2026 · AI & Veri Bilimcisi</p>
   </footer>
 
 </div>
 
-<script>
-  /* ── TYPED TEXT ── */
-  const phrases = [
-    'Data Scientist @ Yapı Kredi',
-    'AI & Machine Learning Engineer',
-    'Deep Learning & Computer Vision',
-    'GCP & Big Data Specialist',
-    'MSc Computer Science @ İTÜ',
-    'Graph Neural Networks Researcher',
-  ];
-  let phraseIdx = 0, charIdx = 0, deleting = false;
-  const typedEl = document.getElementById('typed-text');
-
-  function type() {
-    const current = phrases[phraseIdx];
-    if (!deleting) {
-      typedEl.textContent = current.slice(0, ++charIdx);
-      if (charIdx === current.length) {
-        deleting = true;
-        setTimeout(type, 1900);
-        return;
-      }
-    } else {
-      typedEl.textContent = current.slice(0, --charIdx);
-      if (charIdx === 0) {
-        deleting = false;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
-      }
-    }
-    setTimeout(type, deleting ? 45 : 75);
-  }
-  type();
-
-  /* ── COUNTER ANIMATION ── */
-  function animateCount(el, target) {
-    let current = 0;
-    const step = target / 60;
-    const timer = setInterval(() => {
-      current += step;
-      if (current >= target) { el.textContent = target + '+'; clearInterval(timer); return; }
-      el.textContent = Math.floor(current) + '+';
-    }, 25);
-  }
-  let countersStarted = false;
-  function checkCounters() {
-    if (countersStarted) return;
-    const stats = document.querySelector('.hero-stats');
-    if (!stats) return;
-    if (stats.getBoundingClientRect().top < window.innerHeight) {
-      countersStarted = true;
-      document.querySelectorAll('.stat-num[data-target]').forEach(el => {
-        animateCount(el, parseInt(el.dataset.target));
-      });
-    }
-  }
-
-  /* ── SCROLL REVEAL ── */
-  function reveal() {
-    document.querySelectorAll('.reveal, .timeline-item').forEach(el => {
-      if (el.getBoundingClientRect().top < window.innerHeight - 70) el.classList.add('visible');
-    });
-    checkCounters();
-  }
-  window.addEventListener('scroll', reveal);
-  reveal();
-
-  /* ── SKILL BARS ── */
-  let skillsAnimated = false;
-  function animateSkills() {
-    if (skillsAnimated) return;
-    const section = document.getElementById('skills');
-    if (!section) return;
-    if (section.getBoundingClientRect().top < window.innerHeight) {
-      skillsAnimated = true;
-      document.querySelectorAll('.skill-fill').forEach(bar => {
-        bar.style.width = bar.dataset.width + '%';
-      });
-    }
-  }
-  window.addEventListener('scroll', animateSkills);
-  animateSkills();
-
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
